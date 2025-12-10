@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How to Care for Chocolate Labs</title>
+
+  <!-- Prettier, soft, fun (but not over the top) font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Theme: tan, brown, maroon (with good contrast) */
+      --bg: #dfc4a2;           /* light brown background */
+      --surface: #f8eddc;      /* creamy tan card surface */
+      --surface2: #f2e2cc;     /* warm tan */
+      --ink: #24160f;          /* deep brown text */
+      --muted: #553a2d;        /* softer brown */
+      --accent: #6d1f2a;       /* maroon */
+      --accent2: #8b5a2b;      /* warm brown */
+      --border: rgba(36, 22, 15, 0.18);
+
+      --radius: 18px;
+      --shadow: 0 14px 35px rgba(36, 22, 15, 0.16);
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+
+    body{
+      margin: 0;
+      font-family: "Comfortaa", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 560px at 18% 10%, rgba(109,31,42,0.12), transparent 55%),
+        radial-gradient(900px 520px at 85% 25%, rgba(139,90,43,0.16), transparent 60%),
+        linear-gradient(180deg, var(--bg), #d7b894);
+    }
+
+    a{
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      font-weight: 700;
+    }
+    a:hover, a:focus-visible{ text-decoration: underline; }
+    a:focus-visible{
+      outline: 3px solid rgba(109,31,42,.35);
+      border-radius: 10px;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    header{
+      text-align: center;
+      padding: 18px 14px 6px;
+    }
+    .title{
+      margin: 6px 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.2px;
+      line-height: 1.12;
+      color: var(--accent);
+      text-shadow: 0 2px 0 rgba(36,22,15,0.08);
+    }
+    .subtitle{
+      margin: 0 auto;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.02rem;
+      font-weight: 500;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: rgba(248, 237, 220, 0.90);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+    }
+    .card .hd{
+      padding: 16px 18px 0;
+    }
+    .card h2{
+      margin: 0;
+      font-size: 1.22rem;
+      color: var(--ink);
+      letter-spacing: 0.1px;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(109,31,42,0.10);
+      border: 1px solid rgba(109,31,42,0.22);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .pill .dot{
+      width: 10px; height: 10px; border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(109,31,42,0.12);
+    }
+
+    .content{ padding: 12px 18px 18px; }
+
+    /* Bulleted steps (still a "list of steps", styled nicely) */
+    ul.steps{
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .step{
+      position: relative;
+      padding: 12px 12px 12px 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(36,22,15,0.14);
+      background: rgba(242, 226, 204, 0.55);
+    }
+    .step::before{
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(139,90,43,0.18);
+      border: 1px solid rgba(139,90,43,0.35);
+      box-shadow: inset 0 0 0 2px rgba(109,31,42,0.10);
+    }
+    .step::after{
+      content: "•";
+      position: absolute;
+      left: 22px;
+      top: 10px;
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 26px;
+      line-height: 1;
+    }
+    .step strong{ color: var(--ink); font-weight: 700; }
+    .step p{ margin: 6px 0 0; color: var(--muted); font-weight: 500; }
+
+    .side{ padding: 16px 18px 18px; }
+
+    .callout{
+      background: rgba(109,31,42,0.08);
+      border: 1px solid rgba(109,31,42,0.22);
+      border-radius: 16px;
+      padding: 12px 12px;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+    .callout h3{
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--accent);
+      letter-spacing: 0.1px;
+    }
+    .callout p{ margin: 0; color: var(--muted); font-weight: 500; }
+
+    .links{
+      margin-top: 12px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .links li{
+      border: 1px solid rgba(36,22,15,0.14);
+      border-radius: 14px;
+      background: rgba(242, 226, 204, 0.55);
+      padding: 10px 12px;
+    }
+    .links .meta{
+      display: block;
+      margin-top: 4px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    footer{
+      text-align: center;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    footer .fine{
+      max-width: 78ch;
+      margin: 10px auto 0;
+      opacity: 0.95;
+    }
+
+    .divider{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(36,22,15,0.24), transparent);
+      margin: 14px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <div class="grid"> </div>Menu: <a href =index.html>Home</a></div>
+    <header>
+      <h1 class="title">How to Care for Chocolate Labs</h1>
+      <p class="subtitle">
+        Chocolate Labrador Retrievers are affectionate, energetic, and famously food-motivated.
+        Use this guide as a friendly checklist for daily care, training, health, and happy-lab living.
+      </p>
+    </header>
+
+    <section class="grid" aria-label="Chocolate Lab care guide">
+      <article class="card">
+        <div class="hd">
+          <h2>Step-by-step care checklist</h2>
+          <div class="pill" aria-label="Quick reminder">
+            <span class="dot" aria-hidden="true"></span>
+            Consistency beats perfection
+          </div>
+        </div>
+
+        <div class="content">
+          <ul class="steps">
+            <li class="step">
+              <strong>Feed a balanced diet</strong>
+              <p>
+                Measure meals, limit table scraps, and choose a high-quality food for your Lab’s age
+                (puppy/adult/senior). Labs can gain weight easily—portion control matters.
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Hydration always available</strong>
+              <p>
+                Keep clean water accessible, especially after play, training, or warm days.
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Daily exercise (body + brain)</strong>
+              <p>
+                Aim for brisk walks, fetch, swimming (many Labs love it), and short training sessions.
+                Mix in sniffy walks or puzzle toys to reduce boredom.
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Train with positive reinforcement</strong>
+              <p>
+                Use rewards, praise, and repetition. Keep sessions short (5–10 minutes), and practice
+                basics: sit, stay, come, leash manners, and “drop it.”
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Groom weekly (more during shedding)</strong>
+              <p>
+                Brush to manage the double coat, check ears (especially after swimming), and trim nails
+                regularly. Add tooth brushing when you can.
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Health essentials: vet care + prevention</strong>
+              <p>
+                Stay current on vaccines and parasite prevention (fleas/ticks/heartworm as recommended).
+                Ask your vet about common Lab concerns like hip/elbow issues and weight management.
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Make your home “Lab-proof”</strong>
+              <p>
+                Keep socks, trash, and tempting chewables out of reach. Use safe chew toys and teach
+                boundaries early—Labs are curious and enthusiastic.
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Socialize gently and often</strong>
+              <p>
+                Introduce new people, friendly dogs, surfaces, sounds, and places gradually. Reward calm
+                behavior and avoid overwhelming situations.
+              </p>
+            </li>
+
+            <li class="step">
+              <strong>Watch for signs something’s off</strong>
+              <p>
+                Changes in appetite, energy, itching, limping, vomiting/diarrhea, or unusual behavior
+                are worth a vet call—trust your instincts.
+              </p>
+            </li>
+          </ul>
+
+          <div class="divider" role="presentation"></div>
+
+          <p style="margin:0;color:var(--muted); font-weight:500;">
+            Tip: If you’re building a routine, start with <strong>food, exercise, training, and grooming</strong>.
+            Labs thrive on structure (and measured treats).
+          </p>
+        </div>
+      </article>
+
+      <aside class="card side" aria-label="Helpful resources">
+        <h2>Helpful links</h2>
+        <p style="margin:6px 0 0;color:var(--muted); font-weight:500;">
+          Reliable reads for training, nutrition, and breed-specific health.
+        </p>
+
+        <div class="callout">
+          <h3>Quick safety note</h3>
+          <p>
+            Chocolate itself is toxic to dogs—despite the coat color. Keep cocoa and baked goods secured.
+          </p>
+        </div>
+
+        <ul class="links">
+          <li>
+            <a href="https://www.akc.org/dog-breeds/labrador-retriever/" target="_blank" rel="noopener noreferrer">
+              AKC: Labrador Retriever breed info
+            </a>
+            <span class="meta">Temperament, grooming, exercise needs, and general care.</span>
+          </li>
+          <li>
+            <a href="https://vcahospitals.com/know-your-pet/labrador-retriever" target="_blank" rel="noopener noreferrer">
+              VCA Hospitals: Labrador Retriever overview
+            </a>
+            <span class="meta">Health considerations and care guidance from a veterinary source.</span>
+          </li>
+          <li>
+            <a href="https://www.avma.org/resources-tools/pet-owners/petcare" target="_blank" rel="noopener noreferrer">
+              AVMA: Pet care resources
+            </a>
+            <span class="meta">General preventive care, wellness visits, and keeping pets healthy.</span>
+          </li>
+          <li>
+            <a href="https://www.humanesociety.org/resources/dog-behavior-problems" target="_blank" rel="noopener noreferrer">
+              Humane Society: Dog behavior & training help
+            </a>
+            <span class="meta">Positive training guidance and common behavior challenges.</span>
+          </li>
+          <li>
+            <a href="https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets" target="_blank" rel="noopener noreferrer">
+              ASPCA: Foods to avoid feeding your dog
+            </a>
+            <span class="meta">Common food hazards (helpful for food-loving Labs).</span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <footer>
+      <p class="fine">
+        This page is educational and not a substitute for veterinary advice. If your Lab has symptoms or you’re unsure about diet or exercise,
+        your vet is the best resource.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

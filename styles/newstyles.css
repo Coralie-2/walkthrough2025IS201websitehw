@@ -1,0 +1,10 @@
+body{background-color:aqua};
+    font-family:arial,helvetica,sans-serif
+h2{
+    color:navy;
+    text-decoration:underline;
+}
+h3{
+    color:darkred;
+    font-family:'courier new', 'Courier New', Courier, monospace
+}
